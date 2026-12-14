@@ -9,6 +9,7 @@ const artwork = document.querySelector('[data-artwork]');
 const intro = document.querySelector('[data-intro]');
 const welcome = intro.querySelector('a');
 const topics = document.querySelector('[data-topics]');
+const topicPreviews = topics.querySelectorAll('.topic-preview');
 const contact = document.querySelector('.home-contact');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -21,6 +22,7 @@ const ease = (start, end, value) => {
 let travel = 1;
 let lastScroll = -1;
 let showingTopics = false;
+let previewTimer = 0;
 let targetX = 0;
 let targetY = 0;
 let currentX = 0;
@@ -30,6 +32,28 @@ let lastFrame = 0;
 
 function requestFrame() {
   if (!frame) frame = window.requestAnimationFrame(render);
+}
+
+function advanceTopicPreviews() {
+  for (const preview of topicPreviews) {
+    if (preview.closest('a').matches(':hover, :focus-within')) continue;
+
+    const current = preview.querySelector('.is-current');
+    const next = current.nextElementSibling ?? preview.firstElementChild;
+    preview.querySelector('.is-leaving')?.classList.remove('is-leaving');
+    current.classList.remove('is-current', 'is-entering');
+    current.classList.add('is-leaving');
+    next.classList.add('is-current', 'is-entering');
+  }
+}
+
+function syncTopicPreviews() {
+  if (showingTopics && !document.hidden && !motion.matches) {
+    if (!previewTimer) previewTimer = window.setInterval(advanceTopicPreviews, 4000);
+  } else {
+    window.clearInterval(previewTimer);
+    previewTimer = 0;
+  }
 }
 
 function updateScroll() {
@@ -43,6 +67,7 @@ function updateScroll() {
     next.inert = false;
     if (transferFocus) next.querySelector('a').focus({ preventScroll: true });
     previous.inert = true;
+    syncTopicPreviews();
   }
 
   const left = ease(.03, .64, progress);
@@ -119,8 +144,10 @@ motion.addEventListener('change', () => {
     setPerspective(0, 0);
   }
   lastScroll = -1;
+  syncTopicPreviews();
   requestFrame();
 });
+document.addEventListener('visibilitychange', syncTopicPreviews);
 
 // Focus stays in the current view when the visitor uses the sticky scene with a keyboard.
 welcome.addEventListener('click', event => {
