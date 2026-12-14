@@ -9,6 +9,7 @@ const artwork = document.querySelector('[data-artwork]');
 const intro = document.querySelector('[data-intro]');
 const welcome = intro.querySelector('a');
 const topics = document.querySelector('[data-topics]');
+const contact = document.querySelector('.home-contact');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -134,6 +135,11 @@ welcome.addEventListener('click', event => {
 
 topics.inert = true;
 root.classList.add('js');
+if (contact) {
+  const measureContact = () => root.style.setProperty('--home-contact-height', `${contact.offsetHeight}px`);
+  measureContact();
+  new ResizeObserver(measureContact).observe(contact);
+}
 measure();
 if (location.hash === '#explore') {
   // The anchor can be resolved before the sticky layout is installed on initial navigation.
