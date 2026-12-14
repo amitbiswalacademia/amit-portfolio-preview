@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Ashapuri Temple · Interactive 3D study</title>
+<style>
+:root{color-scheme:light;font-family:'Segoe UI',sans-serif;color:#262621;background:#f2eee6;--ink:#262621;--muted:#635e55;--line:#d9d0c2;--paper:#faf6ee;--stone:#8a4c35;--light:#fff8e7}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}a{color:var(--stone);text-underline-offset:.2em}
+.shell{width:min(100%,1740px);margin:auto;padding:clamp(18px,3.4vw,55px)}
+.masthead{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:0 0 25px}
+h1{font:400 clamp(44px,6vw,86px)/.98 Georgia,serif;letter-spacing:-.052em;margin:0 0 12px}
+.masthead p,.subtitle{margin:0;color:var(--muted);line-height:1.5}
+.downloads{display:flex;gap:15px;flex-wrap:wrap;justify-content:flex-end;padding-bottom:5px;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,290px);gap:16px}
+.model-panel{min-width:0;background:#262821;color:var(--light);border:1px solid #393c33;border-radius:12px;overflow:hidden}
+.stage{position:relative;height:clamp(420px,62svh,860px);background:radial-gradient(ellipse at 49% 41%,#4b4b3f,#262820 77%)}
+.stage:fullscreen{height:100vh;width:100vw}.stage:fullscreen .controls{right:24px;bottom:24px}
+#scene{position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+.readout{position:absolute;left:15px;top:15px;background:#22251be8;color:#fff4df;padding:8px 11px;border-radius:5px;pointer-events:none;font-size:14px}
+.controls{position:absolute;display:flex;gap:5px;right:12px;bottom:12px}
+button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 11px}
+button:hover{background:#eee3d4}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid #ca8c67;outline-offset:3px}
+.controls button{border-color:#6b6a57;background:#272921;color:#fbf4e3}.controls button:hover{background:#555544}
+.instructions{padding:11px 15px;margin:0;color:#d3cdbb;font-size:13px;border-top:1px solid #45483b}
+.sidebar{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:16px;min-width:0}
+.sidebar h2{font:400 25px/1.2 Georgia,serif;margin:19px 0 11px;color:var(--ink)}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#modes button{font-size:13px;padding:8px 4px}
+#modes button[aria-current=true]{background:#6c402f;border-color:#6c402f;color:#fff7e7}
+#views{display:grid;gap:6px}
+#views button{text-align:left;line-height:1.25;font-size:14px}
+#views button[aria-current=true]{color:#4c2818;background:#ecd8c4;border-color:#bc8e6e}
+#views button:disabled{opacity:.55;cursor:default}
+#guide,.coverage{font-size:13px;line-height:1.48;color:var(--muted);margin:12px 0 0}
+.sidebar .coverage{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.gallery{margin-top:28px}.gallery h2{font:400 clamp(25px,3vw,38px)/1.2 Georgia,serif;margin:0 0 11px}
+#photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:11px}
+.photo{padding:0;text-align:left;overflow:hidden;background:var(--paper)}.photo:hover{background:#fffaf2}
+.photo img{width:100%;display:block;aspect-ratio:1.65;object-fit:cover}.photo span{display:block;padding:9px 11px;font-size:14px}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;max-width:95vw}
+dialog::backdrop{background:#191610d4}dialog img{display:block;max-width:89vw;max-height:77svh;object-fit:contain;margin-bottom:10px}
+dialog footer{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:13px}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.masthead{align-items:start;flex-direction:column;gap:9px}.downloads{justify-content:flex-start}.stage{height:56svh;min-height:325px}#views{grid-template-columns:repeat(auto-fit,minmax(142px,1fr))}}
+@media(max-width:420px){.controls{gap:3px;right:7px;bottom:7px}.controls button{padding:7px 8px;font-size:12px}dialog footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div><h1>Ashapuri Temple</h1><p>Explore the tower, carved porch and inner chamber in 3D.</p></div>
+    <div class="downloads"><a href="Model-files.html">Download 3D files</a><a href="#field-record">Source frames</a></div>
+  </header>
+  <div class="layout">
+    <section class="model-panel" aria-label="3D temple viewer">
+      <div class="stage">
+        <canvas id="scene" tabindex="0" aria-label="Orbitable 3D reconstruction of Ashapuri Temple"></canvas>
+        <div id="status" class="readout" role="status">Loading the temple</div>
+        <div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset view</button><button id="fullscreen">Fullscreen</button></div>
+      </div>
+      <p class="instructions">Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom · Arrow keys to orbit</p>
+    </section>
+    <aside class="sidebar">
+      <nav id="modes" aria-label="Temple sections"><button data-mode="exterior">Exterior</button><button data-mode="porch">Porch</button><button data-mode="interior">Interior</button></nav>
+      <h2>Viewpoints</h2>
+      <nav id="views" aria-label="Temple viewpoints"></nav>
+      <p id="guide" aria-live="polite"></p>
+      <p class="coverage" id="coverage"></p>
+    </aside>
+  </div>
+  <section class="gallery" id="field-record" aria-label="Reference photographs">
+    <h2>Source frames</h2>
+    <div id="photos"></div>
+  </section>
+  <dialog id="detail"><img alt=""><footer><span></span><a target="_blank" rel="noopener">Open full image</a><button>Close</button></footer></dialog>
+</main>
+<script src="assets/scene.js"></script>
+<script src="Viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A comparison across four climate classes separates river proximity from the effect of surrounding land cover.">
+  <title>How much cooling comes from the river? | Amit K. Biswal</title>
+  <meta name="theme-color" content="#f5eadb">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/portfolio.css">
+</head>
+<body class="detail">
+  <main class="detail-main">
+    <article class="study portfolio-study theme-blue">
+      <header>
+        <div class="study-top"><a class="back-link" href="../academia.html#research"><span aria-hidden="true">←</span> Back to Academia &amp; Research</a><p class="kicker">Climate comparison / Study brief</p></div>
+        <h1>How much cooling comes from the river?</h1>
+        <p class="deck">A comparison across four climate classes separates river proximity from the effect of surrounding land cover.</p>
+        <p class="byline">Amit Kumar Biswal and Preeti Onkar</p>
+        <dl class="study-meta">
+          <div><dt>Study area</dt><dd>Eight Indian river cities</dd></div>
+          <div><dt>Scope</dt><dd>32 city-season models</dd></div>
+          <div><dt>Status</dt><dd>Under review</dd></div>
+        </dl>
+      </header>
+      <nav class="study-actions portfolio-links" aria-label="Study files">
+        <a href="../one-page-briefs/multicity-river-heat.pdf">Open one-page PDF</a>
+        <a href="../assets/infographics/multicity-river-heat.webp" download>Download infographic</a>
+      </nav>
+      <figure class="study-figure">
+        <a class="figure-frame" href="../assets/infographics/multicity-river-heat.webp" aria-label="Open full-size infographic">
+          <img src="../assets/infographics/multicity-river-heat.webp" width="1680" height="960" alt="Two rows of 32 cells compare vegetation’s first-place ranking with agreement on a river proximity effect." fetchpriority="high">
+        </a>
+        <figcaption>Each row represents 32 models as a count. The positions of the marks do not identify individual cities or seasons.</figcaption>
+      </figure>
+      <div class="study-copy">
+        <section>
+          <h2>The question</h2>
+          <p>Does a cooler riverbank reflect proximity to water, vegetation near the bank or the form of the surrounding city?</p>
+        </section>
+        <section>
+          <h2>How it was studied</h2>
+          <p>The study fitted 32 XGBoost models on a 100 m grid with spatial block validation. It compared raw near-bank temperature contrasts with conditional SHAP attribution and checked estimated river effects with spatially clustered regression.</p>
+        </section>
+        <section>
+          <h2>What the study found</h2>
+          <p>Vegetation ranked first in 25 of 32 models and was associated with cooling in all 32. The two methods agreed on a river effect in 10 of 32 cases. Raw near-bank contrasts were 2.7 times the conditional river-effect estimate and gave the opposite direction in 12 cases.</p>
+        </section>
+        <section>
+          <h2>Where it helps in practice</h2>
+          <p>Test canopy cover and built form at each site. Calibrate comparisons locally before transferring a model across climates.</p>
+        </section>
+      </div>
+      <aside class="caveat">
+        <strong>How to read the results</strong>
+        <p>Model attribution describes how input variables relate to predicted surface temperature. The study does not estimate night-time heat or establish a causal effect.</p>
+      </aside>
+      <figure class="secondary-figure">
+        <a href="../assets/media/multicity-thermal-patterns.webp" aria-label="Open full-size manuscript figure"><img src="../assets/media/multicity-thermal-patterns.webp" width="2070" height="1290" alt="Eight maps showing pre-monsoon land surface temperature anomalies in 4 km riparian buffers. Each city’s observations are centred on its own mean." loading="lazy" decoding="async">
+        </a>
+        <figcaption>Observed pre-monsoon land surface temperature anomalies. Each panel is relative to its city mean. Source manuscript, Fig. 3.</figcaption>
+      </figure>
+      <section class="source" aria-labelledby="source-label">
+        <h2 id="source-label">Study source</h2>
+        <p class="citation">Separating proximity from land-cover effects in riparian land surface temperature: a multi-city interpretable machine learning framework for Indian river cities</p>
+        <p>Manuscript abstract, Fig. 3 and Sections 5.7–6.</p>
+      </section>
+      <nav class="detail-foot study-next" aria-label="Browse research">
+        <a href="../academia.html#research"><span aria-hidden="true">←</span> All studies</a>
+        <a href="river-corridor-governance.html">When floodplain maps shape decisions<span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>
