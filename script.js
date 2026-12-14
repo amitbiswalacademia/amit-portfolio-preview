@@ -134,10 +134,10 @@ welcome.addEventListener('click', event => {
 
 topics.inert = true;
 root.classList.add('js');
+measure();
 if (location.hash === '#explore') {
   // The anchor can be resolved before the sticky layout is installed on initial navigation.
-  window.scrollTo({ top: root.scrollHeight, behavior: 'instant' });
+  window.scrollTo({ top: travel, behavior: 'instant' });
 }
-measure();
 window.addEventListener('scroll', requestFrame, { passive: true });
 window.addEventListener('resize', measure, { passive: true });
