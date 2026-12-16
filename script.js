@@ -149,15 +149,18 @@ motion.addEventListener('change', () => {
 });
 document.addEventListener('visibilitychange', syncTopicPreviews);
 
-// Focus stays in the current view when the visitor uses the sticky scene with a keyboard.
 welcome.addEventListener('click', event => {
-  if (event.detail !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  history.replaceState(null, '', '#explore');
-  window.scrollTo({ top: travel, behavior: 'instant' });
-  lastScroll = window.scrollY;
-  updateScroll();
-  topics.querySelector('a').focus({ preventScroll: true });
+  const fromKeyboard = event.detail === 0;
+  window.scrollTo({ top: travel, behavior: fromKeyboard || motion.matches ? 'instant' : 'smooth' });
+  if (fromKeyboard) {
+    lastScroll = window.scrollY;
+    updateScroll();
+    topics.querySelector('a').focus({ preventScroll: true });
+  } else {
+    welcome.blur();
+  }
 });
 
 topics.inert = true;
@@ -169,6 +172,10 @@ if (contact) {
 }
 measure();
 if (location.hash === '#explore') {
+  // Old shared preview links should open on the introduction.
+  history.replaceState(history.state, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+} else if (location.hash === '#sections') {
   // The anchor can be resolved before the sticky layout is installed on initial navigation.
   window.scrollTo({ top: travel, behavior: 'instant' });
 }
