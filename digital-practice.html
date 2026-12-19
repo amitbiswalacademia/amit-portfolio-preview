@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/portfolio.css?v=3">
   <script src="assets/portfolio.js?v=3" defer></script>
   <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="assets/heritage-walkthrough.css">
 </head>
 <body class="detail portfolio-site section-digital-practice">
   <a class="portfolio-skip" href="#main">Skip to content</a>
@@ -27,15 +28,27 @@
   <main class="detail-main portfolio-landing" id="main">
     <h1>Digital Practice</h1>
     <p class="section-lead">I turn drone and handheld field imagery into textured 3D models people can explore in a browser.</p>
+    <section class="heritage-walkthrough" id="ashapuri-heritage-walkthrough" aria-labelledby="ashapuri-heritage-walkthrough-title">
+    <header class="portfolio-section-head"><h2 id="ashapuri-heritage-walkthrough-title">Ashapuri Temple Complex walkthrough</h2></header>
+    <div class="heritage-walkthrough-content">
+      <video controls muted autoplay loop playsinline preload="metadata" poster="assets/media/ashapuri-walkthrough-poster.webp" aria-label="32-second rendered tour of Ashapuri Temple Complex">
+        <source src="assets/media/ashapuri-walkthrough.mp4" type="video/mp4">
+      </video>
+      <div class="heritage-walkthrough-copy">
+        <p>See the temple tower, carved porch, sanctum relief and surviving gateway in 32 seconds.</p>
+        <a class="portfolio-button" href="https://amitbiswalacademia.github.io/ashapuri-heritage/">Explore Ashapuri Temple</a>
+      </div>
+    </div>
+  </section>
     <section class="portfolio-shelf" id="projects" aria-labelledby="projects-title">
       <header class="portfolio-section-head">
         <h2 id="projects-title">3D projects</h2>
       </header>
       <div class="portfolio-grid project-pair">
         <article class="project-card project-render" id="bhojpur">
-          <a class="project-cover model-cover" href="https://amitbiswalacademia.github.io/heritage-digital-twins/bhojpur/" aria-label="Open the Bhojpur Temple model" data-tilt>
+          <a class="project-cover model-cover" href="https://amitbiswalacademia.github.io/bhojpur-heritage/" aria-label="Open the Bhojpur Temple model" data-tilt>
             <span class="model-stage">
-              <img src="projects/heritage-digital-twins/assets/preview-front.webp" width="1440" height="900" alt="Textured photogrammetric model of Bhojeshwar Mahadev Temple and its stone platform." fetchpriority="high" decoding="async">
+              <img src="assets/media/heritage/bhojpur-front.webp" width="1440" height="900" alt="Textured photogrammetric model of Bhojeshwar Mahadev Temple and its stone platform." fetchpriority="high" decoding="async">
               <span class="model-label" aria-hidden="true">3D model preview</span>
             </span>
           </a>
@@ -44,20 +57,20 @@
             <h3>Bhojpur Temple</h3>
             <p>Orbit the sandstone temple and its platform. Guided views take you from the full site to the doorway and rear masonry.</p>
             <ul class="view-peeks" aria-label="Bhojpur model viewpoints">
-              <li><img src="projects/heritage-digital-twins/assets/thumb-top.webp" alt="" loading="lazy"><span>From above</span></li>
-              <li><img src="projects/heritage-digital-twins/assets/thumb-doorway.webp" alt="" loading="lazy"><span>Doorway</span></li>
-              <li><img src="projects/heritage-digital-twins/assets/thumb-rear.webp" alt="" loading="lazy"><span>Rear masonry</span></li>
+              <li><img src="assets/media/heritage/bhojpur-top.webp" alt="" loading="lazy"><span>From above</span></li>
+              <li><img src="assets/media/heritage/bhojpur-doorway.webp" alt="" loading="lazy"><span>Doorway</span></li>
+              <li><img src="assets/media/heritage/bhojpur-rear.webp" alt="" loading="lazy"><span>Rear masonry</span></li>
             </ul>
             <div class="portfolio-links">
-              <a class="portfolio-button" href="https://amitbiswalacademia.github.io/heritage-digital-twins/bhojpur/">Open Bhojpur Temple <span aria-hidden="true">↗</span></a>
+              <a class="portfolio-button" href="https://amitbiswalacademia.github.io/bhojpur-heritage/">Open Bhojpur Temple <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
         <article class="project-card project-field" id="ashapuri">
-          <a class="project-cover model-cover" href="https://amitbiswalacademia.github.io/heritage-digital-twins/ashapuri/" aria-label="Open the Ashapuri Temple model" data-tilt>
+          <a class="project-cover model-cover" href="https://amitbiswalacademia.github.io/ashapuri-heritage/" aria-label="Open the Ashapuri Temple model" data-tilt>
             <span class="model-stage">
-              <img src="projects/ashapuri-temple/assets/photo-tower.webp" width="2720" height="1530" alt="Drone view of the surviving Ashapuri temple tower and the surrounding stone ruins." fetchpriority="high" decoding="async">
-              <span class="model-label" aria-hidden="true">Drone survey photograph</span>
+              <img src="assets/media/heritage/ashapuri-exterior.webp" width="2720" height="1530" alt="Rendered view of the standing Ashapuri temple tower and surrounding stonework." fetchpriority="high" decoding="async">
+              <span class="model-label" aria-hidden="true">Rendered survey view</span>
             </span>
           </a>
           <div class="project-card-detail">
@@ -70,7 +83,7 @@
               <li><img src="assets/media/peeks/ashapuri-chamber.webp" alt="" loading="lazy"><span>Chamber</span></li>
             </ul>
             <div class="portfolio-links">
-              <a class="portfolio-button" href="https://amitbiswalacademia.github.io/heritage-digital-twins/ashapuri/">Open Ashapuri Temple <span aria-hidden="true">↗</span></a>
+              <a class="portfolio-button" href="https://amitbiswalacademia.github.io/ashapuri-heritage/">Open Ashapuri Temple <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
