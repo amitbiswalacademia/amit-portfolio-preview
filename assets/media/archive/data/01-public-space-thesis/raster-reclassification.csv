@@ -1,0 +1,39 @@
+﻿Raster,Influence as shown,Field,Class as shown,Scale value
+Reclass_P_Den,3,Value,5000,4
+Reclass_P_Den,3,Value,10000,5
+Reclass_P_Den,3,Value,15000,5
+Reclass_P_Den,3,Value,50000,6
+Reclass_5 min,9,Distance,400,3
+Reclass_5 min,9,Distance,600,5
+Reclass_5 min,9,Distance,1000,7
+Reclass_5 min,9,Distance,1000+,7
+Reclass_10 min,7,Value,100,4
+Reclass_10 min,7,Value,500,5
+Reclass_10 min,7,Value,1000,7
+Reclass_10 min,7,Value,1000+,7
+Reclass_forest,20,Buffer,0,1
+Reclass_forest,20,Buffer,50,2
+Reclass_forest,20,Buffer,450,5
+Reclass_forest,20,Buffer,450+,7
+Reclass_Waste,15,Buffer,0,7
+Reclass_Waste,15,Buffer,all else,2
+Reclass_road,12,Buffer,0,1
+Reclass_road,12,Buffer,20,7
+Reclass_road,12,Buffer,50,5
+Reclass_road,12,Buffer,100,3
+Reclass_r&c,9,Distance,0,5
+Reclass_r&c,9,Distance,50,6
+Reclass_r&c,9,Distance,100,4
+Reclass_r&c,9,Distance,500,3
+Reclass_slope,7,Value,1,7
+Reclass_slope,7,Value,2,6
+Reclass_slope,7,Value,4,5
+Reclass_slope,7,Value,4+,3
+Reclass_water,10,Buffer,0,1
+Reclass_water,10,Buffer,50,3
+Reclass_water,10,Buffer,100,8
+Reclass_water,10,Buffer,100+,5
+Reclass_R_w,8,Value,32,6
+Reclass_R_w,8,Value,24-30,8
+Reclass_R_w,8,Value,18,5
+Reclass_R_w,8,Value,below 16,3

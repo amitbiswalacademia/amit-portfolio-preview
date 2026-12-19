@@ -1,0 +1,34 @@
+.heritage-walkthrough {
+  margin-block: 2.5rem;
+}
+.heritage-walkthrough .portfolio-section-head {
+  margin-bottom: .9rem;
+}
+.heritage-walkthrough-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, .65fr);
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #bea68b;
+  border-radius: .55rem;
+  background: #f6eee2;
+  color: #33271f;
+}
+.heritage-walkthrough-content video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #261c17;
+}
+.heritage-walkthrough-copy {
+  padding: clamp(1.1rem, 4vw, 2.3rem);
+}
+.heritage-walkthrough-copy p {
+  color: #544335;
+  margin: 0 0 1rem;
+}
+@media (max-width: 700px) {
+  .heritage-walkthrough-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
